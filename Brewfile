@@ -60,6 +60,13 @@ brew "lazydocker"
 brew "mkcert"
 brew "rust"
 brew "uv"
+# --- Media / transcript ---
+# Play, record, convert, and stream audio and video
+brew "ffmpeg"
+# Port of OpenAI's Whisper model in C/C++ (Metal-accelerated speech-to-text)
+brew "whisper.cpp"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
 # Command-line interface for 1Password
@@ -104,4 +111,3 @@ vscode "google.google-antigravity"
 vscode "willasm.obsidian-md-vsc"
 npm "gitnexus"
 uv "code-review-graph"
-uv "yt-dlp"
