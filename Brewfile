@@ -49,10 +49,8 @@ brew "go"
 brew "htop"
 brew "jq"
 brew "lazydocker"
-brew "lazygit"
 brew "mkcert"
 brew "rust"
-brew "tree-sitter-cli"
 brew "uv"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
