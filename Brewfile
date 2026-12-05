@@ -85,6 +85,8 @@ cask "orbstack"
 cask "tablepro"
 # Vietnamese Telex input method
 cask "ptrinh/viettelex/viettelex", trusted: true
+# Replacement for Docker Desktop
+cask "colemak-dh"
 vscode "anthropic.claude-code"
 vscode "biomejs.biome"
 vscode "github.github-vscode-theme"
@@ -92,3 +94,5 @@ vscode "google.google-antigravity"
 vscode "willasm.obsidian-md-vsc"
 npm "gitnexus"
 uv "code-review-graph"
+cask "colemak-dh"
+uv "yt-dlp"
