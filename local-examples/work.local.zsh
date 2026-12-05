@@ -9,8 +9,8 @@ export DOCKER_VOLUMES_DIR="$HOME/Documents/works/docker-volumes"
 # `brew install` trên máy này: gói mới ghi vào Brewfile.local (không lẫn vào Brewfile chung)
 export DOTFILES_BREWFILE=Brewfile.local
 
-# CLI nội bộ công ty
-path=("$HOME/.vitacode/bin"(N-/) $path)
+# CLI nội bộ công ty (ví dụ, đổi thành thư mục thật)
+path=("$HOME/.company-cli/bin"(N-/) $path)
 
 # Gói trong Brewfile chung mà máy này KHÔNG cài qua brew (brew bundle / install.sh bỏ qua):
 #   pnpm, bun: đã cài bản standalone (~/Library/pnpm, ~/.bun), tự update, pnpm còn quản lý node
