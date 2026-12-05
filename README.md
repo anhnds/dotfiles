@@ -67,6 +67,7 @@ dotfiles/
 | code-review-graph (`crg`) | pipx | |
 | Antigravity CLI (`agy`) | script `antigravity.google/cli/install.sh` | installer có thể ghi thêm PATH vào `~/.zprofile`, nên xoá dòng đó vì đã có sẵn |
 | oh-my-zsh | script chính thức | |
+| fzf-tab | `git clone` vào `$ZSH_CUSTOM/plugins` | plugin oh-my-zsh, Tab gợi ý bằng fzf. Cập nhật: `git -C ~/.oh-my-zsh/custom/plugins/fzf-tab pull`. **Tắt:** bỏ `fzf-tab` khỏi `plugins=(...)` trong `.zshrc` |
 
 ## Neovim
 
@@ -128,6 +129,17 @@ chỉ cần tạo file, ví dụ `zsh/.config/zsh/k8s.zsh`.
 
 Cả hai file đều có `typeset -U path PATH` để PATH không bị trùng.
 Sau khi sửa config, chạy `zshexec` (= `exec zsh`) để mở một shell sạch.
+
+## Phím tắt shell (fzf)
+
+| Phím | Tác dụng | Cấu hình ở |
+|---|---|---|
+| `Tab` | Gợi ý completion bằng fzf: gõ để lọc, `<` `>` chuyển nhóm, `cd <Tab>` có preview thư mục. `**<Tab>` vẫn là tìm file đệ quy của fzf | `.zshrc` (plugin `fzf-tab` + zstyle) |
+| `Ctrl-r` | Tìm lịch sử lệnh | `tools.zsh` (fzf) |
+| `Ctrl-t` | Tìm file/thư mục đệ quy, chèn path (preview bằng bat/eza qua `FZF_CTRL_T_OPTS`) | `tools.zsh` |
+| `Ctrl-x Ctrl-f` | Giống `Ctrl-t`, dùng khi Tab không gợi ý file (vd `bunx serve`) | `tools.zsh` |
+| `Alt-c` | Tìm thư mục rồi cd | `tools.zsh` (fzf) |
+| `Ctrl-x Ctrl-e` | Sửa dòng lệnh hiện tại bằng nvim | `tools.zsh` |
 
 ## Quy trình hằng ngày với GitHub
 

@@ -52,6 +52,13 @@ if [ ! -d "$HOME/.oh-my-zsh" ]; then
   RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
 
+# fzf-tab (không có trên Homebrew): plugin oh-my-zsh, .zshrc bật trong plugins=(...)
+FZF_TAB_DIR="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/fzf-tab"
+if [ ! -d "$FZF_TAB_DIR" ]; then
+  info "Cài fzf-tab"
+  git clone --depth 1 https://github.com/Aloxaf/fzf-tab "$FZF_TAB_DIR"
+fi
+
 # 5. Symlink bằng Stow
 mkdir -p "$HOME/.config"
 cd "$DOTFILES"
