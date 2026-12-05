@@ -32,6 +32,8 @@ gto() {
 # Không tự commit: xem `git diff` rồi commit `brew: ...`. Gói chỉ dùng 1 máy thì dời sang Brewfile.local.
 brew() {
   command brew "$@" || return
+  # `command grep`: bỏ qua alias/hàm grep của shell (Claude Code thay grep bằng ugrep, khớp thiếu dòng
+  # -> gói đã có bị coi là mới và bị thêm trùng vào Brewfile)
   case "$1" in
     install|uninstall|remove|rm|reinstall|tap|untap) ;;
     *) return 0 ;;
@@ -47,13 +49,13 @@ brew() {
   # Khoá so sánh: 'loại "tên"' (bỏ option như trusted: true)
   local key='^(tap|brew|cask|vscode|npm|mas|cargo|go|uv|whalebrew) "[^"]+"'
   local -a have now
-  have=("${(@f)$(cat "${files[@]}" | grep -oE "$key" | sort -u)}")
-  now=("${(@f)$(grep -oE "$key" "$dump" | sort -u)}")
+  have=("${(@f)$(cat "${files[@]}" | command grep -oE "$key" | sort -u)}")
+  now=("${(@f)$(command grep -oE "$key" "$dump" | sort -u)}")
 
   local k line added=0 removed=0 f
   for k in "${now[@]}"; do
     [[ -z $k || ${have[(Ie)$k]} -gt 0 ]] && continue
-    line=$(grep -m1 -F "$k" "$dump")
+    line=$(command grep -m1 -F "$k" "$dump")
     print -r -- "$line" >> "$target"; print "  + $line  → ${target:t}"; (( added++ ))
   done
   # Chỉ xoá gói được gỡ trong CHÍNH lệnh này (gói của máy khác không cài ở đây thì giữ nguyên)
@@ -66,7 +68,7 @@ brew() {
           [[ $k =~ "^(tap|brew|cask) \"([^\"]*/)?${a:t}\"$" ]] || continue
           [[ ${now[(Ie)$k]} -gt 0 ]] && continue
           for f in "${files[@]}"; do
-            grep -qF "$k" "$f" && { grep -vF "$k" "$f" > "$f.tmp" && mv "$f.tmp" "$f"; }
+            command grep -qF "$k" "$f" && { command grep -vF "$k" "$f" > "$f.tmp" && mv "$f.tmp" "$f"; }
           done
           print "  - $k"; (( removed++ ))
         done
