@@ -1,3 +1,4 @@
+tap "anomalyco/tap"
 tap "oven-sh/bun"
 tap "ptrinh/viettelex"
 # Shell extension to jump to frequently used directories
@@ -38,6 +39,8 @@ brew "tree"
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
 # Command-line interface for 1Password
@@ -48,7 +51,24 @@ cask "claude"
 cask "claude-code"
 # Colemak mod for more comfortable typing (DH variant)
 cask "colemak-dh"
+# Monospaced typeface with programming ligatures for terminals and editors
+cask "font-cascadia-code"
+# Monospaced coding typeface with ligatures for programming operators
+cask "font-fira-code"
+# Monospaced typeface for Latin and Cyrillic
+cask "font-ibm-plex-mono"
+# Sans serif designed for interface text on screens
+cask "font-inter"
+# Monospaced coding face with a tall lowercase and programming ligatures
+cask "font-jetbrains-mono"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Neo-grotesque sans serif typeface for Latin, Greek and Cyrillic
+cask "font-roboto"
+# Monospaced San Francisco typeface for code and terminals
+cask "font-sf-mono"
+# Monospaced Adobe typeface designed for coding
+cask "font-source-code-pro"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Native database client for many database types
