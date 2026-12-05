@@ -161,6 +161,7 @@ Quy tắc:
 - Hàm `brew()` (bọc `brew install/uninstall/tap...`) chỉ **thêm gói mới** (chưa có trong `Brewfile` lẫn `Brewfile.local`) vào file `$DOTFILES_BREWFILE`
   (mặc định `Brewfile`), và xoá dòng của gói đã gỡ ở cả hai file. Máy công ty đặt `export DOTFILES_BREWFILE=Brewfile.local` trong `local.zsh`,
   nên tool cài thử ở công ty không lẫn vào Brewfile chung. Muốn dùng chung thì dời dòng đó sang `Brewfile` rồi commit.
+- `Brewfile` merge kiểu `union` (`.gitattributes`): hai máy cùng thêm gói thì git giữ cả hai, không conflict. Sau merge kiểm tra trùng: `grep -E '^(tap|brew|cask|vscode|npm|uv) ' Brewfile | sort | uniq -d`.
 - Sửa config ở máy nào thì commit ở máy đó (thay đổi lớn: branch riêng rồi merge), máy kia chỉ cần `git pull` vì `$HOME` là symlink vào repo.
 - Đổi Rex: `rexcf` (file `rex/.config/rex/init.lua`). Theme/font lưu trong app, chỉnh tay mỗi máy.
 

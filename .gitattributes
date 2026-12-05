@@ -1,0 +1,4 @@
+# Hai máy cùng thêm gói vào cùng chỗ trong Brewfile -> git giữ dòng của CẢ HAI bên thay vì báo conflict.
+# Có thể sinh dòng trùng, kiểm tra sau merge:
+#   grep -E '^(tap|brew|cask|vscode|npm|uv) ' Brewfile | sort | uniq -d
+Brewfile merge=union
