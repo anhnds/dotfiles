@@ -17,6 +17,7 @@ xcode-select --install
 # 2. Clone (cần SSH key đã add vào GitHub; hoặc dùng URL https)
 git clone git@github.com:anhnds/dotfiles.git ~/workspace/dotfiles
 
+# (máy đã có sẵn app cài tay, vd OrbStack/TablePro: `brew install --cask --adopt <tên>` trước, không thì brew bundle báo lỗi "already an App")
 # 3. Cài: Homebrew + Brewfile + tool AI + oh-my-zsh + symlink + LaunchAgent
 cd ~/workspace/dotfiles && ./install.sh
 
@@ -152,6 +153,7 @@ Mọi máy dùng cùng repo, cùng `./install.sh`. Phần khác nhau giữa các
 |---|---|---|
 | Biến / PATH / alias riêng máy (host GitLab công ty, CLI nội bộ...) | `zsh/.config/zsh/local.zsh` (gitignored) | `local-examples/work.local.zsh` |
 | Gói Homebrew / cask / VS Code extension riêng máy | `Brewfile.local` (gitignored), `install.sh` tự `brew bundle` nếu có | `local-examples/Brewfile.work` |
+| Gói trong `Brewfile` chung mà máy đó **không** muốn cài (đã cài kiểu khác, không dùng) | `HOMEBREW_BUNDLE_BREW_SKIP` / `_CASK_SKIP` / `_TAP_SKIP` trong `local.zsh` (brew bundle tự bỏ qua) | `local-examples/work.local.zsh` |
 | Secret không nạp trên máy nào đó | `~/.config/secrets-env/exclude` | xem mục Secrets |
 
 Quy tắc:
