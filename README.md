@@ -154,6 +154,7 @@ Mọi máy dùng cùng repo, cùng `./install.sh`. Phần khác nhau giữa các
 | Biến / PATH / alias riêng máy (host GitLab công ty, CLI nội bộ...) | `zsh/.config/zsh/local.zsh` (gitignored) | `local-examples/work.local.zsh` |
 | Gói Homebrew / cask / VS Code extension riêng máy | `Brewfile.local` (gitignored), `install.sh` tự `brew bundle` nếu có | `local-examples/Brewfile.work` |
 | Gói trong `Brewfile` chung mà máy đó **không** muốn cài (đã cài kiểu khác, không dùng) | `HOMEBREW_BUNDLE_BREW_SKIP` / `_CASK_SKIP` / `_TAP_SKIP` trong `local.zsh` (brew bundle tự bỏ qua) | `local-examples/work.local.zsh` |
+| Máy mà tài khoản **không phải admin** (sudo từ chối) | `asroot <lệnh>`: hộp thoại macOS hỏi tên + mật khẩu admin rồi chạy lệnh bằng root. `asroot-cask <cask>`: cài cask dạng .pkg/.dmg cần sudo (rồi thêm cask vào `HOMEBREW_BUNDLE_CASK_SKIP`) | `zsh/.config/zsh/functions.zsh` |
 | Secret không nạp trên máy nào đó | `~/.config/secrets-env/exclude` | xem mục Secrets |
 
 Quy tắc:

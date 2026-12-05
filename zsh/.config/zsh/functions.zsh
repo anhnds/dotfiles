@@ -76,3 +76,40 @@ brew() {
   (( added + removed )) && echo "→ Brewfile đã cập nhật (cd $dir && git diff)"
   return 0
 }
+
+# asroot: chạy lệnh bằng quyền root qua HỘP THOẠI xác thực của macOS (nhập tên + mật khẩu admin).
+# Dùng thay `sudo` trên máy mà tài khoản hiện tại không phải admin (sudo sẽ từ chối).
+#   asroot installer -pkg ~/Downloads/x.pkg -target /
+#   asroot-cask font-sf-mono      # cask dạng .pkg mà brew cần sudo
+# Lưu ý: chạy dưới root với môi trường tối giản (PATH mặc định), không dùng cho `brew`.
+asroot() {
+  (( $# )) || { echo "dùng: asroot <lệnh> [tham số...]" >&2; return 2; }
+  local cmd="${(j: :)${(q)@}}"
+  local prompt="Terminal cần quyền quản trị để chạy: ${cmd:0:80}"
+  /usr/bin/osascript - "$cmd" "$prompt" <<'OSA'
+on run argv
+  do shell script (item 1 of argv) with prompt (item 2 of argv) with administrator privileges
+end run
+OSA
+}
+
+# asroot-cask: tải cask (brew, không cần quyền) rồi cài file .pkg của nó (kể cả .pkg nằm trong .dmg) qua asroot.
+# Brew vẫn không ghi nhận là "đã cài" -> thêm cask vào HOMEBREW_BUNDLE_CASK_SKIP trong local.zsh.
+asroot-cask() {
+  local c=${1:?dùng: asroot-cask <tên-cask>} f mnt="" pkg rc
+  command brew fetch --cask "$c" >/dev/null || return
+  f=$(command brew --cache --cask "$c") || return
+  case $f in
+    *.pkg) pkg=$f ;;
+    *.dmg)
+      mnt=$(mktemp -d) || return
+      hdiutil attach -nobrowse -readonly -mountpoint "$mnt" "$f" >/dev/null 2>&1 || { rmdir "$mnt"; return 1; }
+      pkg=$(find "$mnt" -maxdepth 2 -name '*.pkg' | head -1) ;;
+    *) echo "asroot-cask: $c không phải .pkg/.dmg ($f), cài tay." >&2; return 1 ;;
+  esac
+  if [[ -z $pkg ]]; then echo "asroot-cask: không thấy .pkg trong $f" >&2; rc=1
+  else echo "Cài $pkg:t ..."; asroot /usr/sbin/installer -pkg "$pkg" -target /; rc=$?
+  fi
+  [[ -n $mnt ]] && { hdiutil detach -quiet "$mnt"; rmdir "$mnt" 2>/dev/null; }
+  return $rc
+}
