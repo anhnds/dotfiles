@@ -1,6 +1,6 @@
 # Tài khoản admin? Không -> bỏ qua / thay bằng bản *-user các cask cần sudo (cùng Brewfile cho mọi máy).
 #   cask "x" if ADMIN                              # chỉ máy admin (máy kia: asroot-cask x nếu cần)
-#   cask "anhnds/dotfiles/x-user" unless ADMIN     # bản cài vào ~/Library cho máy không phải admin
+#   cask "anhnds/dotfiles/x-user", trusted: true unless ADMIN # bản cài vào ~/Library cho máy không phải admin
 # Giữ dạng `cask "..."` đầu dòng (không dùng a ? b : c) để hàm brew() trong functions.zsh vẫn nhận ra gói.
 ADMIN = `/usr/bin/id -Gn`.split.include?("admin")
 
@@ -92,7 +92,7 @@ cask "font-jetbrains-mono-nerd-font"
 cask "font-roboto"
 # Monospaced San Francisco typeface for code and terminals
 cask "font-sf-mono" if ADMIN
-cask "anhnds/dotfiles/font-sf-mono-user" unless ADMIN
+cask "anhnds/dotfiles/font-sf-mono-user", trusted: true unless ADMIN
 # Monospaced Adobe typeface designed for coding
 cask "font-source-code-pro"
 # Replacement for Docker Desktop
@@ -103,7 +103,7 @@ cask "tablepro"
 cask "ptrinh/viettelex/viettelex", trusted: true
 # Colemak-DH keyboard layout
 cask "colemak-dh" if ADMIN
-cask "anhnds/dotfiles/colemak-dh-user" unless ADMIN
+cask "anhnds/dotfiles/colemak-dh-user", trusted: true unless ADMIN
 vscode "anthropic.claude-code"
 vscode "biomejs.biome"
 vscode "github.github-vscode-theme"
