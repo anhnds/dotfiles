@@ -84,6 +84,10 @@ brew() {
 # Lưu ý: chạy dưới root với môi trường tối giản (PATH mặc định), không dùng cho `brew`.
 asroot() {
   (( $# )) || { echo "dùng: asroot <lệnh> [tham số...]" >&2; return 2; }
+  if [[ ${1:t} == brew ]]; then
+    echo "asroot: Homebrew không chạy dưới root. Cask cần quyền admin: asroot-cask ${@[-1]}" >&2
+    return 2
+  fi
   local cmd="${(j: :)${(q)@}}"
   local prompt="Terminal cần quyền quản trị để chạy: ${cmd:0:80}"
   /usr/bin/osascript - "$cmd" "$prompt" <<'OSA'
