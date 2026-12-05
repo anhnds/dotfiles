@@ -173,7 +173,7 @@ Cùng `Brewfile` cho mọi máy. Đầu `Brewfile` có `ADMIN = <user thuộc nh
 
 ```ruby
 cask "font-sf-mono" if ADMIN                          # máy admin: cask gốc
-cask "anhnds/dotfiles/font-sf-mono-user" unless ADMIN # máy kia: bản cài vào ~/Library, không cần sudo
+cask "anhnds/dotfiles/font-sf-mono-user", trusted: true unless ADMIN # máy kia: bản cài vào ~/Library, không cần sudo
 ```
 
 Giữ dạng `cask "..."` đầu dòng (không viết `a ? b : c`) để hàm `brew()` vẫn nhận ra gói đã có trong Brewfile.
