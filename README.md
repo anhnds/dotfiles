@@ -68,7 +68,7 @@ dotfiles/
 | Tool | Cài bằng | Ghi chú |
 |---|---|---|
 | gitnexus | npm (có trong Brewfile) | cần build native; installer tự chạy `npm install -g --allow-scripts=...`; cần `openssl@3` |
-| code-review-graph (`crg`) | pipx | |
+| code-review-graph (`crg`) | `uv tool` (dòng `uv` trong Brewfile) | cập nhật: `uv tool upgrade code-review-graph` |
 | Antigravity CLI (`agy`) | script `antigravity.google/cli/install.sh` | installer có thể ghi thêm PATH vào `~/.zprofile`, nên xoá dòng đó vì đã có sẵn |
 | oh-my-zsh | script chính thức | |
 | fzf-tab | `git clone` vào `$ZSH_CUSTOM/plugins` | plugin oh-my-zsh, Tab gợi ý bằng fzf. Cập nhật: `git -C ~/.oh-my-zsh/custom/plugins/fzf-tab pull`. **Tắt:** bỏ `fzf-tab` khỏi `plugins=(...)` trong `.zshrc` |

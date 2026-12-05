@@ -23,8 +23,6 @@ brew "neovim"
 brew "node"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@3"
-# Execute binaries from Python packages in isolated environments
-brew "pipx"
 # Fast, disk space efficient package manager
 brew "pnpm"
 # Search tool like grep and The Silver Searcher
@@ -52,7 +50,6 @@ brew "htop"
 brew "jq"
 brew "lazydocker"
 brew "lazygit"
-brew "mise"
 brew "mkcert"
 brew "rust"
 brew "tree-sitter-cli"
@@ -65,8 +62,6 @@ cask "1password-cli"
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
-# Colemak mod for more comfortable typing (DH variant)
-cask "colemak-dh"
 # Monospaced typeface with programming ligatures for terminals and editors
 cask "font-cascadia-code"
 # Monospaced coding typeface with ligatures for programming operators
@@ -86,8 +81,6 @@ cask "font-roboto"
 cask "font-sf-mono"
 # Monospaced Adobe typeface designed for coding
 cask "font-source-code-pro"
-cask "arc"
-cask "cursor"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Native database client for many database types
@@ -100,3 +93,4 @@ vscode "github.github-vscode-theme"
 vscode "google.google-antigravity"
 vscode "willasm.obsidian-md-vsc"
 npm "gitnexus"
+uv "code-review-graph"

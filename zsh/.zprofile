@@ -23,7 +23,7 @@ export PNPM_HOME="$HOME/Library/pnpm"
 export PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS=false
 
 path=(
-  "$HOME/.local/bin"                  # pipx, claude, agy
+  "$HOME/.local/bin"                  # uv tool, claude, agy
   "$HOME/.cargo/bin"                  # rust
   "$PNPM_HOME"
   "$BUN_INSTALL/bin"

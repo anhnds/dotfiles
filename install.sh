@@ -38,11 +38,7 @@ if ! node -e "require('$(npm root -g)/gitnexus/node_modules/@ladybugdb/core')" >
   npm install -g gitnexus --allow-scripts="$GITNEXUS_SCRIPTS"
 fi
 
-# code-review-graph (pipx)
-if ! pipx list --short 2>/dev/null | grep -q '^code-review-graph '; then
-  info "Cài code-review-graph"
-  pipx install code-review-graph
-fi
+# code-review-graph: dòng `uv "code-review-graph"` trong Brewfile, brew bundle cài qua `uv tool`
 
 # Antigravity CLI (agy) -> ~/.local/bin. Installer có thể ghi thêm PATH vào ~/.zprofile:
 # ~/.zprofile đã có sẵn ~/.local/bin nên xoá dòng đó đi (git diff sẽ thấy).

@@ -14,8 +14,7 @@ path=("$HOME/.company-cli/bin"(N-/) $path)
 
 # Gói trong Brewfile chung mà máy này KHÔNG cài qua brew (brew bundle / install.sh bỏ qua):
 #   pnpm, bun: đã cài bản standalone (~/Library/pnpm, ~/.bun), tự update, pnpm còn quản lý node
-#   colemak-dh: layout đã cài tay trong ~/Library/Keyboard Layouts
 #   claude: không dùng Claude desktop ở máy này
 export HOMEBREW_BUNDLE_BREW_SKIP="pnpm oven-sh/bun/bun"
-export HOMEBREW_BUNDLE_CASK_SKIP="claude colemak-dh"
+export HOMEBREW_BUNDLE_CASK_SKIP="claude"
 export HOMEBREW_BUNDLE_TAP_SKIP="oven-sh/bun"
