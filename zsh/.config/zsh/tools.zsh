@@ -11,6 +11,12 @@ bindkey '^x^f' fzf-file-widget
 # bun completion
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
+# gcloud completion (nếu đã cài gcloud-cli)
+[ -f "$HOMEBREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc" ] && . "$HOMEBREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc"
+
+# x-cmd (nếu đã cài)
+[ -f "$HOME/.x-cmd.root/X" ] && . "$HOME/.x-cmd.root/X"
+
 # autojump (j <dir>)
 [ -f "$HOMEBREW_PREFIX/etc/profile.d/autojump.sh" ] && . "$HOMEBREW_PREFIX/etc/profile.d/autojump.sh"
 

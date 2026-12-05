@@ -50,6 +50,9 @@ dotfiles/
 ├── nvim/.config/nvim/        # → ~/.config/nvim  (xem mục Neovim)
 ├── rex/.config/rex/          # → ~/.config/rex   init.lua: keybind của Rex (theme, font lưu trong app)
 ├── git/.config/git/          # → ~/.config/git   config, global ignore, ký commit qua 1Password
+├── local-examples/           # KHÔNG stow: mẫu file riêng từng máy (xem mục Dùng trên nhiều máy)
+│   ├── work.local.zsh        #   → copy thành zsh/.config/zsh/local.zsh
+│   └── Brewfile.work         #   → copy thành Brewfile.local
 └── secrets/                  # xem mục Secrets
     ├── .local/bin/secrets-env
     └── Library/LaunchAgents/dev.anhnds.secrets-env.plist
@@ -140,6 +143,22 @@ Sau khi sửa config, chạy `zshexec` (= `exec zsh`) để mở một shell s�
 | `Ctrl-x Ctrl-f` | Giống `Ctrl-t`, dùng khi Tab không gợi ý file (vd `bunx serve`) | `tools.zsh` |
 | `Alt-c` | Tìm thư mục rồi cd | `tools.zsh` (fzf) |
 | `Ctrl-x Ctrl-e` | Sửa dòng lệnh hiện tại bằng nvim | `tools.zsh` |
+
+## Dùng trên nhiều máy
+
+Mọi máy dùng cùng repo, cùng `./install.sh`. Phần khác nhau giữa các máy **không commit**, nằm trong file local:
+
+| Khác nhau về | Đặt ở | Mẫu |
+|---|---|---|
+| Biến / PATH / alias riêng máy (host GitLab công ty, CLI nội bộ...) | `zsh/.config/zsh/local.zsh` (gitignored) | `local-examples/work.local.zsh` |
+| Gói Homebrew / cask / VS Code extension riêng máy | `Brewfile.local` (gitignored), `install.sh` tự `brew bundle` nếu có | `local-examples/Brewfile.work` |
+| Secret không nạp trên máy nào đó | `~/.config/secrets-env/exclude` | xem mục Secrets |
+
+Quy tắc:
+- Tool dùng được ở cả 2 máy → `Brewfile`. Chỉ dùng ở công ty → `Brewfile.local`.
+- Lệnh `brew install` (hàm `brew()`) tự dump **toàn bộ** gói vào `Brewfile`: trên máy công ty nhớ xem `git diff Brewfile`, gói chỉ dùng ở công ty thì chuyển sang `Brewfile.local` trước khi commit.
+- Sửa config ở máy nào thì commit ở máy đó (thay đổi lớn: branch riêng rồi merge), máy kia chỉ cần `git pull` vì `$HOME` là symlink vào repo.
+- Đổi Rex: `rexcf` (file `rex/.config/rex/init.lua`). Theme/font lưu trong app, chỉnh tay mỗi máy.
 
 ## Quy trình hằng ngày với GitHub
 

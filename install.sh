@@ -23,6 +23,11 @@ fi
 # 2. Packages trong Brewfile
 info "brew bundle"
 brew bundle --no-upgrade --file="$DOTFILES/Brewfile"   # chỉ cài cái thiếu, không tự update
+# Gói riêng từng máy (gitignored). Mẫu: local-examples/Brewfile.work
+if [ -f "$DOTFILES/Brewfile.local" ]; then
+  info "brew bundle (Brewfile.local)"
+  brew bundle --no-upgrade --file="$DOTFILES/Brewfile.local"
+fi
 
 # 3. Tool AI ngoài Homebrew
 # gitnexus (npm, khai báo trong Brewfile): npm 11 chặn build script native,

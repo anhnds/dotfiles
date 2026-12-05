@@ -5,6 +5,7 @@ alias ls="eza --icons=always"
 alias ll="eza -la --icons=always"
 alias vi='nvim'
 alias sed=gsed
+alias tree='tree -L 5'
 
 # Sửa nhanh config
 alias dotfiles='cd ~/workspace/dotfiles'

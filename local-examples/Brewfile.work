@@ -1,0 +1,33 @@
+# Gói chỉ cài trên máy CÔNG TY. Dùng:
+#   cp local-examples/Brewfile.work Brewfile.local && ./install.sh
+# (Brewfile.local đã gitignored qua pattern ?*.local)
+
+brew "adr-tools"
+brew "bruno-cli"
+brew "caddy"
+brew "dnsmasq"
+brew "ffmpeg"
+brew "maxima"
+brew "overmind"
+brew "python@3.11"
+brew "qemu"
+brew "redis"
+brew "semgrep"
+brew "telnet"
+brew "trivy"
+
+cask "azure-cli"
+cask "bruno"
+cask "dot"
+cask "gcloud-cli"
+cask "grok-build-app"
+cask "proxyman"
+cask "sage"
+
+vscode "aaronventura.sqlx-dataform-highlight"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-vscode-remote.remote-containers"
+vscode "ms-vscode.remote-explorer"
+vscode "ms-vscode.remote-server"
+
+npm "@microsoft/powerbi-report-authoring-cli"

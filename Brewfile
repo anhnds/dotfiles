@@ -38,6 +38,22 @@ brew "tree"
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# --- Dev CLI dùng chung (gộp từ máy công ty) ---
+brew "bc"
+brew "deno"
+brew "fx"
+brew "gitleaks"
+brew "glow"
+brew "go"
+brew "htop"
+brew "jq"
+brew "lazydocker"
+brew "lazygit"
+brew "mise"
+brew "mkcert"
+brew "rust"
+brew "tree-sitter-cli"
+brew "uv"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
 # Command-line interface for 1Password
@@ -49,6 +65,10 @@ cask "claude-code"
 # Colemak mod for more comfortable typing (DH variant)
 cask "colemak-dh"
 cask "font-jetbrains-mono-nerd-font"
+cask "font-fira-code"
+cask "font-geist-mono-nerd-font"
+cask "arc"
+cask "cursor"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Native database client for many database types
