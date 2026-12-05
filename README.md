@@ -195,6 +195,19 @@ Thêm `conflicts_with cask: "<cask gốc>"` để không cài trùng hai bản. 
 (`brew tap-new --no-git test/local`, chép vào `$(brew --repo test/local)/Casks/`), `brew install --cask test/local/<cask>-user`,
 gỡ rồi `brew untap test/local`. Tap thật chỉ thấy cask mới sau khi merge vào `main`.
 
+**Máy không phải admin từng thử cài cask gốc** (trước khi có bản `*-user`): brew có thể vẫn ghi nhận cask gốc là đã cài
+(`brew list --cask` có tên, còn `/opt/homebrew/Caskroom/<cask>`), nên `conflicts_with` chặn bản `*-user`
+(`brew bundle`: "Installing <cask>-user has failed!"). Dọn một lần rồi `brew bundle` lại:
+
+```sh
+ls "/Library/Keyboard Layouts" /Library/Fonts | grep -E '<tên file>'   # cask gốc có thật sự đặt file vào /Library không?
+asroot rm -rf "/Library/..."                 # chỉ khi lệnh trên in ra file (hộp thoại hỏi tài khoản admin)
+rm -rf /opt/homebrew/Caskroom/<cask>         # xoá ghi nhận của brew
+```
+
+Không dùng `brew uninstall --cask <cask>` ở đây: brew sẽ đòi sudo để gỡ file trong `/Library`. (Hàm `brew()` không xoá
+dòng `if ADMIN` / `unless ADMIN` khỏi Brewfile khi gỡ, chỉ cảnh báo, nên máy admin không bị mất cask.)
+
 Lệnh root thủ công: `asroot <lệnh>` (hộp thoại macOS hỏi tên + mật khẩu admin rồi chạy bằng root), `asroot-cask <cask>`
 (cài .pkg/.dmg của cask qua `asroot`; brew không ghi nhận nên thêm vào `HOMEBREW_BUNDLE_CASK_SKIP`). Cả hai ở `functions.zsh`.
 

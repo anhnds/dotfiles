@@ -29,6 +29,7 @@ gto() {
 #   - Gói mới (chưa có trong Brewfile lẫn Brewfile.local) -> thêm vào $DOTFILES_BREWFILE
 #     (mặc định Brewfile = dùng chung; máy công ty đặt Brewfile.local trong local.zsh).
 #   - `brew uninstall X` / `brew untap X` -> xoá dòng của X ở cả hai file (gói của máy khác không bị đụng).
+#     Trừ dòng có `if ADMIN` / `unless ADMIN` (chỉ cảnh báo, vì máy kia vẫn cần).
 # Không tự commit: xem `git diff` rồi commit `brew: ...`. Gói chỉ dùng 1 máy thì dời sang Brewfile.local.
 brew() {
   command brew "$@" || return
@@ -67,10 +68,19 @@ brew() {
         for k in "${have[@]}"; do
           [[ $k =~ "^(tap|brew|cask) \"([^\"]*/)?${a:t}\"$" ]] || continue
           [[ ${now[(Ie)$k]} -gt 0 ]] && continue
+          local guarded=0
           for f in "${files[@]}"; do
+            # Dòng `... if ADMIN` / `unless ADMIN`: máy khác vẫn cần -> không tự xoá, chỉ cảnh báo
+            if command grep -F "$k" "$f" | command grep -qE '(if|unless) ADMIN'; then
+              guarded=1; continue
+            fi
             command grep -qF "$k" "$f" && { command grep -vF "$k" "$f" > "$f.tmp" && mv "$f.tmp" "$f"; }
           done
-          print "  - $k"; (( removed++ ))
+          if (( guarded )); then
+            print "  ! $k: giữ trong ${f:t} vì có điều kiện ADMIN (máy khác cần). Bỏ hẳn thì tự xoá dòng đó."
+          else
+            print "  - $k"; (( removed++ ))
+          fi
         done
       done ;;
   esac
