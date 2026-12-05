@@ -109,10 +109,7 @@ asroot-cask() {
       mnt=$(mktemp -d) || return
       hdiutil attach -nobrowse -readonly -mountpoint "$mnt" "$f" >/dev/null 2>&1 || { rmdir "$mnt"; return 1; }
       pkg=$(find "$mnt" -maxdepth 2 -name '*.pkg' | head -1) ;;
-    *) echo "asroot-cask: $c không phải .pkg/.dmg ($f), cài tay." >&2
-       echo "  Gợi ý: nhiều cask cài được vào thư mục của user, không cần root, vd:" >&2
-       echo "  brew install --cask --appdir=~/Applications --keyboard-layoutdir=~/Library/Keyboard\\ Layouts $c" >&2
-       return 1 ;;
+    *) echo "asroot-cask: $c không phải .pkg/.dmg ($f). Font/keyboard layout: viết Casks/$c-user.rb (README: Máy không phải admin)" >&2; return 1 ;;
   esac
   if [[ -z $pkg ]]; then echo "asroot-cask: không thấy .pkg trong $f" >&2; rc=1
   else echo "Cài $pkg:t ..."; asroot /usr/sbin/installer -pkg "$pkg" -target /; rc=$?
