@@ -92,7 +92,7 @@ asroot() {
   local prompt="Terminal cần quyền quản trị để chạy: ${cmd:0:80}"
   /usr/bin/osascript - "$cmd" "$prompt" <<'OSA'
 on run argv
-  do shell script (item 1 of argv) with prompt (item 2 of argv) with administrator privileges
+  do shell script (item 1 of argv) with prompt (item 2 of argv) with administrator privileges without altering line endings
 end run
 OSA
 }
