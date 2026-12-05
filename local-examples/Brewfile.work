@@ -29,7 +29,6 @@ cask "azure-cli"
 cask "bruno"
 cask "dot"
 cask "gcloud-cli"
-cask "grok-build-app"
 cask "proxyman"
 cask "sage"
 
