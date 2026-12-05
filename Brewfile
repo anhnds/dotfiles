@@ -85,6 +85,8 @@ cask "orbstack"
 cask "tablepro"
 # Vietnamese Telex input method
 cask "ptrinh/viettelex/viettelex", trusted: true
+# Colemak-DH keyboard layout (per-user dir: no sudo needed on non-admin accounts)
+cask "colemak-dh", args: { keyboard_layoutdir: "~/Library/Keyboard Layouts" }
 vscode "anthropic.claude-code"
 vscode "biomejs.biome"
 vscode "github.github-vscode-theme"
@@ -92,5 +94,4 @@ vscode "google.google-antigravity"
 vscode "willasm.obsidian-md-vsc"
 npm "gitnexus"
 uv "code-review-graph"
-cask "colemak-dh"
 uv "yt-dlp"
