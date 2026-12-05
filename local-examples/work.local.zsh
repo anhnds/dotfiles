@@ -6,5 +6,8 @@
 export GITLAB_HOST=gitlab.example.com             # host GitLab nội bộ (glab)
 export DOCKER_VOLUMES_DIR="$HOME/Documents/works/docker-volumes"
 
+# `brew install` trên máy này: gói mới ghi vào Brewfile.local (không lẫn vào Brewfile chung)
+export DOTFILES_BREWFILE=Brewfile.local
+
 # CLI nội bộ công ty
 path=("$HOME/.vitacode/bin"(N-/) $path)

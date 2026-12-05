@@ -156,7 +156,9 @@ Mọi máy dùng cùng repo, cùng `./install.sh`. Phần khác nhau giữa các
 
 Quy tắc:
 - Tool dùng được ở cả 2 máy → `Brewfile`. Chỉ dùng ở công ty → `Brewfile.local`.
-- Lệnh `brew install` (hàm `brew()`) tự dump **toàn bộ** gói vào `Brewfile`: trên máy công ty nhớ xem `git diff Brewfile`, gói chỉ dùng ở công ty thì chuyển sang `Brewfile.local` trước khi commit.
+- Hàm `brew()` (bọc `brew install/uninstall/tap...`) chỉ **thêm gói mới** (chưa có trong `Brewfile` lẫn `Brewfile.local`) vào file `$DOTFILES_BREWFILE`
+  (mặc định `Brewfile`), và xoá dòng của gói đã gỡ ở cả hai file. Máy công ty đặt `export DOTFILES_BREWFILE=Brewfile.local` trong `local.zsh`,
+  nên tool cài thử ở công ty không lẫn vào Brewfile chung. Muốn dùng chung thì dời dòng đó sang `Brewfile` rồi commit.
 - Sửa config ở máy nào thì commit ở máy đó (thay đổi lớn: branch riêng rồi merge), máy kia chỉ cần `git pull` vì `$HOME` là symlink vào repo.
 - Đổi Rex: `rexcf` (file `rex/.config/rex/init.lua`). Theme/font lưu trong app, chỉnh tay mỗi máy.
 

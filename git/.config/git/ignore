@@ -2,3 +2,11 @@
 *.swp
 *~
 .idea/
+
+# Claude Code / iloom: file local, không commit
+**/.claude/settings.local.json
+**/.iloom/settings.local.json
+**/.iloom/package.iloom.local.json
+**/.claude/agents/iloom-*
+**/.claude/skills/iloom-*
+**/.claude/iloom-swarm-mcp-config-path
