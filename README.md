@@ -17,6 +17,7 @@ xcode-select --install
 # 2. Clone (cần SSH key đã add vào GitHub; hoặc dùng URL https)
 git clone git@github.com:anhnds/dotfiles.git ~/workspace/dotfiles
 
+# (máy đã có sẵn app cài tay, vd OrbStack/TablePro: `brew install --cask --adopt <tên>` trước, không thì brew bundle báo lỗi "already an App")
 # 3. Cài: Homebrew + Brewfile + tool AI + oh-my-zsh + symlink + LaunchAgent
 cd ~/workspace/dotfiles && ./install.sh
 
@@ -50,6 +51,9 @@ dotfiles/
 ├── nvim/.config/nvim/        # → ~/.config/nvim  (xem mục Neovim)
 ├── rex/.config/rex/          # → ~/.config/rex   init.lua: keybind của Rex (theme, font lưu trong app)
 ├── git/.config/git/          # → ~/.config/git   config, global ignore, ký commit qua 1Password
+├── local-examples/           # KHÔNG stow: mẫu file riêng từng máy (xem mục Dùng trên nhiều máy)
+│   ├── work.local.zsh        #   → copy thành zsh/.config/zsh/local.zsh
+│   └── Brewfile.work         #   → copy thành Brewfile.local
 └── secrets/                  # xem mục Secrets
     ├── .local/bin/secrets-env
     └── Library/LaunchAgents/dev.anhnds.secrets-env.plist
@@ -67,6 +71,7 @@ dotfiles/
 | code-review-graph (`crg`) | pipx | |
 | Antigravity CLI (`agy`) | script `antigravity.google/cli/install.sh` | installer có thể ghi thêm PATH vào `~/.zprofile`, nên xoá dòng đó vì đã có sẵn |
 | oh-my-zsh | script chính thức | |
+| fzf-tab | `git clone` vào `$ZSH_CUSTOM/plugins` | plugin oh-my-zsh, Tab gợi ý bằng fzf. Cập nhật: `git -C ~/.oh-my-zsh/custom/plugins/fzf-tab pull`. **Tắt:** bỏ `fzf-tab` khỏi `plugins=(...)` trong `.zshrc` |
 
 ## Neovim
 
@@ -128,6 +133,36 @@ chỉ cần tạo file, ví dụ `zsh/.config/zsh/k8s.zsh`.
 
 Cả hai file đều có `typeset -U path PATH` để PATH không bị trùng.
 Sau khi sửa config, chạy `zshexec` (= `exec zsh`) để mở một shell sạch.
+
+## Phím tắt shell (fzf)
+
+| Phím | Tác dụng | Cấu hình ở |
+|---|---|---|
+| `Tab` | Gợi ý completion bằng fzf: gõ để lọc, `<` `>` chuyển nhóm, `cd <Tab>` có preview thư mục. `**<Tab>` vẫn là tìm file đệ quy của fzf | `.zshrc` (plugin `fzf-tab` + zstyle) |
+| `Ctrl-r` | Tìm lịch sử lệnh | `tools.zsh` (fzf) |
+| `Ctrl-t` | Tìm file/thư mục đệ quy, chèn path (preview bằng bat/eza qua `FZF_CTRL_T_OPTS`) | `tools.zsh` |
+| `Ctrl-x Ctrl-f` | Giống `Ctrl-t`, dùng khi Tab không gợi ý file (vd `bunx serve`) | `tools.zsh` |
+| `Alt-c` | Tìm thư mục rồi cd | `tools.zsh` (fzf) |
+| `Ctrl-x Ctrl-e` | Sửa dòng lệnh hiện tại bằng nvim | `tools.zsh` |
+
+## Dùng trên nhiều máy
+
+Mọi máy dùng cùng repo, cùng `./install.sh`. Phần khác nhau giữa các máy **không commit**, nằm trong file local:
+
+| Khác nhau về | Đặt ở | Mẫu |
+|---|---|---|
+| Biến / PATH / alias riêng máy (host GitLab công ty, CLI nội bộ...) | `zsh/.config/zsh/local.zsh` (gitignored) | `local-examples/work.local.zsh` |
+| Gói Homebrew / cask / VS Code extension riêng máy | `Brewfile.local` (gitignored), `install.sh` tự `brew bundle` nếu có | `local-examples/Brewfile.work` |
+| Gói trong `Brewfile` chung mà máy đó **không** muốn cài (đã cài kiểu khác, không dùng) | `HOMEBREW_BUNDLE_BREW_SKIP` / `_CASK_SKIP` / `_TAP_SKIP` trong `local.zsh` (brew bundle tự bỏ qua) | `local-examples/work.local.zsh` |
+| Secret không nạp trên máy nào đó | `~/.config/secrets-env/exclude` | xem mục Secrets |
+
+Quy tắc:
+- Tool dùng được ở cả 2 máy → `Brewfile`. Chỉ dùng ở công ty → `Brewfile.local`.
+- Hàm `brew()` (bọc `brew install/uninstall/tap...`) chỉ **thêm gói mới** (chưa có trong `Brewfile` lẫn `Brewfile.local`) vào file `$DOTFILES_BREWFILE`
+  (mặc định `Brewfile`), và xoá dòng của gói đã gỡ ở cả hai file. Máy công ty đặt `export DOTFILES_BREWFILE=Brewfile.local` trong `local.zsh`,
+  nên tool cài thử ở công ty không lẫn vào Brewfile chung. Muốn dùng chung thì dời dòng đó sang `Brewfile` rồi commit.
+- Sửa config ở máy nào thì commit ở máy đó (thay đổi lớn: branch riêng rồi merge), máy kia chỉ cần `git pull` vì `$HOME` là symlink vào repo.
+- Đổi Rex: `rexcf` (file `rex/.config/rex/init.lua`). Theme/font lưu trong app, chỉnh tay mỗi máy.
 
 ## Quy trình hằng ngày với GitHub
 

@@ -23,6 +23,11 @@ fi
 # 2. Packages trong Brewfile
 info "brew bundle"
 brew bundle --no-upgrade --file="$DOTFILES/Brewfile"   # chỉ cài cái thiếu, không tự update
+# Gói riêng từng máy (gitignored). Mẫu: local-examples/Brewfile.work
+if [ -f "$DOTFILES/Brewfile.local" ]; then
+  info "brew bundle (Brewfile.local)"
+  brew bundle --no-upgrade --file="$DOTFILES/Brewfile.local"
+fi
 
 # 3. Tool AI ngoài Homebrew
 # gitnexus (npm, khai báo trong Brewfile): npm 11 chặn build script native,
@@ -50,6 +55,13 @@ fi
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   info "Cài oh-my-zsh"
   RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+fi
+
+# fzf-tab (không có trên Homebrew): plugin oh-my-zsh, .zshrc bật trong plugins=(...)
+FZF_TAB_DIR="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/fzf-tab"
+if [ ! -d "$FZF_TAB_DIR" ]; then
+  info "Cài fzf-tab"
+  git clone --depth 1 https://github.com/Aloxaf/fzf-tab "$FZF_TAB_DIR"
 fi
 
 # 5. Symlink bằng Stow

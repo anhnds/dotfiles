@@ -13,6 +13,7 @@ export LANG=en_US.UTF-8
 export EDITOR='nvim'
 export VISUAL='nvim'
 export GLAMOUR_STYLE=light
+export GLAB_GLAMOUR_STYLE=light
 export COLORFGBG="15;0"
 
 # ---------- PATH ----------
@@ -23,11 +24,15 @@ export PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS=false
 
 path=(
   "$HOME/.local/bin"                  # pipx, claude, agy
+  "$HOME/.cargo/bin"                  # rust
   "$PNPM_HOME"
   "$BUN_INSTALL/bin"
-  /opt/homebrew/opt/sqlite/bin
+  /opt/homebrew/share/google-cloud-sdk/bin
+  /opt/homebrew/opt/bc/bin            # keg-only, ghi đè /usr/bin/bc
+  /opt/homebrew/opt/sqlite/bin        # keg-only, ghi đè /usr/bin/sqlite3
   $path
 )
+path=($^path(N-/))                    # bỏ thư mục không tồn tại (máy nào thiếu tool cũng không sao)
 export PATH
 
 # ---------- OrbStack ----------

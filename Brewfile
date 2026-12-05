@@ -41,6 +41,22 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # OpenCode V2 - the AI coding agent for the terminal
 brew "anomalyco/tap/opencode-v2", trusted: true
+# --- Dev CLI dùng chung (gộp từ máy công ty) ---
+brew "bc"
+brew "deno"
+brew "fx"
+brew "gitleaks"
+brew "glow"
+brew "go"
+brew "htop"
+brew "jq"
+brew "lazydocker"
+brew "lazygit"
+brew "mise"
+brew "mkcert"
+brew "rust"
+brew "tree-sitter-cli"
+brew "uv"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
 # Command-line interface for 1Password
@@ -55,6 +71,7 @@ cask "colemak-dh"
 cask "font-cascadia-code"
 # Monospaced coding typeface with ligatures for programming operators
 cask "font-fira-code"
+cask "font-geist-mono-nerd-font"
 # Monospaced typeface for Latin and Cyrillic
 cask "font-ibm-plex-mono"
 # Sans serif designed for interface text on screens
@@ -69,6 +86,8 @@ cask "font-roboto"
 cask "font-sf-mono"
 # Monospaced Adobe typeface designed for coding
 cask "font-source-code-pro"
+cask "arc"
+cask "cursor"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Native database client for many database types
