@@ -38,6 +38,7 @@ dotfiles/
 ├── README.md
 ├── Brewfile                  # brew, cask, font, npm global, VS Code extension
 ├── install.sh                # brew bundle + tool AI + oh-my-zsh + stow + LaunchAgent
+├── Casks/                    # KHÔNG stow: repo này cũng là tap anhnds/dotfiles, chứa cask *-user (xem "Máy không phải admin")
 ├── zsh/
 │   ├── .zshenv               # → ~/.zshenv     chỉ nạp secret cache
 │   ├── .zprofile             # → ~/.zprofile   env + PATH
@@ -154,7 +155,7 @@ Mọi máy dùng cùng repo, cùng `./install.sh`. Phần khác nhau giữa các
 | Biến / PATH / alias riêng máy (host GitLab công ty, CLI nội bộ...) | `zsh/.config/zsh/local.zsh` (gitignored) | `local-examples/work.local.zsh` |
 | Gói Homebrew / cask / VS Code extension riêng máy | `Brewfile.local` (gitignored), `install.sh` tự `brew bundle` nếu có | `local-examples/Brewfile.work` |
 | Gói trong `Brewfile` chung mà máy đó **không** muốn cài (đã cài kiểu khác, không dùng) | `HOMEBREW_BUNDLE_BREW_SKIP` / `_CASK_SKIP` / `_TAP_SKIP` trong `local.zsh` (brew bundle tự bỏ qua) | `local-examples/work.local.zsh` |
-| Máy mà tài khoản **không phải admin** (sudo từ chối) | `asroot <lệnh>`: hộp thoại macOS hỏi tên + mật khẩu admin rồi chạy lệnh bằng root. `asroot-cask <cask>`: cài cask dạng .pkg/.dmg cần sudo (rồi thêm cask vào `HOMEBREW_BUNDLE_CASK_SKIP`) | `zsh/.config/zsh/functions.zsh` |
+| Máy mà tài khoản **không phải admin** (sudo từ chối) | Tự động: `Brewfile` kiểm tra `ADMIN` và thay cask cần sudo bằng bản `*-user` (xem mục [Máy không phải admin](#máy-không-phải-admin)) | `Brewfile`, `Casks/` |
 | Secret không nạp trên máy nào đó | `~/.config/secrets-env/exclude` | xem mục Secrets |
 
 Quy tắc:
@@ -165,6 +166,43 @@ Quy tắc:
 - `Brewfile` merge kiểu `union` (`.gitattributes`): hai máy cùng thêm gói thì git giữ cả hai, không conflict. Sau merge kiểm tra trùng: `grep -E '^(tap|brew|cask|vscode|npm|uv) ' Brewfile | sort | uniq -d`.
 - Sửa config ở máy nào thì commit ở máy đó (thay đổi lớn: branch riêng rồi merge), máy kia chỉ cần `git pull` vì `$HOME` là symlink vào repo.
 - Đổi Rex: `rexcf` (file `rex/.config/rex/init.lua`). Theme/font lưu trong app, chỉnh tay mỗi máy.
+
+### Máy không phải admin
+
+Cùng `Brewfile` cho mọi máy. Đầu `Brewfile` có `ADMIN = <user thuộc nhóm admin?>`; cask nào brew cần sudo thì viết:
+
+```ruby
+cask "font-sf-mono" if ADMIN                          # máy admin: cask gốc
+cask "anhnds/dotfiles/font-sf-mono-user" unless ADMIN # máy kia: bản cài vào ~/Library, không cần sudo
+```
+
+Giữ dạng `cask "..."` đầu dòng (không viết `a ? b : c`) để hàm `brew()` vẫn nhận ra gói đã có trong Brewfile.
+
+**Vì sao cần bản `*-user`:** brew bắt buộc sudo với stanza `pkg` và `keyboard_layout` (kể cả khi đổi `--keyboard-layoutdir`
+sang `~/Library`). Stanza chung `artifact "<src>", target: "~/..."` thì không cần sudo, và brew vẫn ghi nhận đã cài / gỡ được.
+Repo này là một tap (`tap "anhnds/dotfiles", "https://github.com/anhnds/dotfiles"`, đọc `Casks/` ở branch `main`).
+
+**Gói bị kẹt mới → thêm `Casks/<cask>-user.rb`**, chép từ một trong hai khuôn rồi đổi URL / tên file (`brew info --json=v2 --cask <cask>` cho url, artifacts):
+
+| Loại | Khuôn | Ý chính |
+|---|---|---|
+| Font trong `.pkg` (font Apple: SF Mono/Pro/Compact, New York) | `Casks/font-sf-mono-user.rb` | `preflight_steps` chạy `pkgutil --expand-full` (bung payload, không cài) → `artifact ".../Payload/Library/Fonts", target: "~/Library/Fonts/<Tên>"` (macOS đọc font trong thư mục con) |
+| Keyboard layout | `Casks/colemak-dh-user.rb` | `artifact "<x>.bundle", target: "~/Library/Keyboard Layouts/<x>.bundle"` |
+| App `.app` thường | không cần cask riêng | brew có sẵn `--appdir=~/Applications` (Brewfile: `cask "x", args: { appdir: "~/Applications" }`) |
+| `.pkg` có script / daemon / kext (VPN, driver...) | không làm được | `cask "x" if ADMIN`; máy kia cần thì chạy `asroot-cask x` (hộp thoại hỏi tài khoản admin) rồi thêm vào `HOMEBREW_BUNDLE_CASK_SKIP` |
+
+Thêm `conflicts_with cask: "<cask gốc>"` để không cài trùng hai bản. Test trước khi commit: copy cask vào một tap tạm
+(`brew tap-new --no-git test/local`, chép vào `$(brew --repo test/local)/Casks/`), `brew install --cask test/local/<cask>-user`,
+gỡ rồi `brew untap test/local`. Tap thật chỉ thấy cask mới sau khi merge vào `main`.
+
+Lệnh root thủ công: `asroot <lệnh>` (hộp thoại macOS hỏi tên + mật khẩu admin rồi chạy bằng root), `asroot-cask <cask>`
+(cài .pkg/.dmg của cask qua `asroot`; brew không ghi nhận nên thêm vào `HOMEBREW_BUNDLE_CASK_SKIP`). Cả hai ở `functions.zsh`.
+
+**Cải tiến sau (khi số gói bị kẹt nhiều lên):** viết lệnh `make-user-cask <cask>` tự sinh `Casks/<cask>-user.rb`:
+đọc `brew info --json=v2 --cask <cask>`, rồi theo `artifacts`:
+`keyboard_layout` → khuôn keyboard layout; `pkg` → tải về, `pkgutil --expand-full`, nếu payload **chỉ** có font
+(`Library/Fonts/*`) và không có script (`Scripts/` rỗng) thì sinh khuôn font, ngược lại báo "cần admin"; `app` → gợi ý `appdir`.
+Chưa làm vì hiện chỉ có 2 gói, viết tay nhanh hơn duy trì generator.
 
 ## Quy trình hằng ngày với GitHub
 

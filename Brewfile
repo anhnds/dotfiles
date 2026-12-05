@@ -1,6 +1,14 @@
+# Tài khoản admin? Không -> bỏ qua / thay bằng bản *-user các cask cần sudo (cùng Brewfile cho mọi máy).
+#   cask "x" if ADMIN                              # chỉ máy admin (máy kia: asroot-cask x nếu cần)
+#   cask "anhnds/dotfiles/x-user" unless ADMIN     # bản cài vào ~/Library cho máy không phải admin
+# Giữ dạng `cask "..."` đầu dòng (không dùng a ? b : c) để hàm brew() trong functions.zsh vẫn nhận ra gói.
+ADMIN = `/usr/bin/id -Gn`.split.include?("admin")
+
 tap "anomalyco/tap"
 tap "oven-sh/bun"
 tap "ptrinh/viettelex"
+# Cask riêng trong repo này (Casks/*-user.rb): bản cài vào ~/Library, không cần admin
+tap "anhnds/dotfiles", "https://github.com/anhnds/dotfiles"
 # Shell extension to jump to frequently used directories
 brew "autojump"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -52,6 +60,13 @@ brew "lazydocker"
 brew "mkcert"
 brew "rust"
 brew "uv"
+# --- Media / transcript ---
+# Play, record, convert, and stream audio and video
+brew "ffmpeg"
+# Port of OpenAI's Whisper model in C/C++ (Metal-accelerated speech-to-text)
+brew "whisper.cpp"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
 # Command-line interface for 1Password
@@ -76,7 +91,8 @@ cask "font-jetbrains-mono-nerd-font"
 # Neo-grotesque sans serif typeface for Latin, Greek and Cyrillic
 cask "font-roboto"
 # Monospaced San Francisco typeface for code and terminals
-cask "font-sf-mono"
+cask "font-sf-mono" if ADMIN
+cask "anhnds/dotfiles/font-sf-mono-user" unless ADMIN
 # Monospaced Adobe typeface designed for coding
 cask "font-source-code-pro"
 # Replacement for Docker Desktop
@@ -85,8 +101,9 @@ cask "orbstack"
 cask "tablepro"
 # Vietnamese Telex input method
 cask "ptrinh/viettelex/viettelex", trusted: true
-# Colemak-DH keyboard layout (per-user dir: no sudo needed on non-admin accounts)
-cask "colemak-dh", args: { keyboard_layoutdir: "~/Library/Keyboard Layouts" }
+# Colemak-DH keyboard layout
+cask "colemak-dh" if ADMIN
+cask "anhnds/dotfiles/colemak-dh-user" unless ADMIN
 vscode "anthropic.claude-code"
 vscode "biomejs.biome"
 vscode "github.github-vscode-theme"
@@ -94,4 +111,3 @@ vscode "google.google-antigravity"
 vscode "willasm.obsidian-md-vsc"
 npm "gitnexus"
 uv "code-review-graph"
-uv "yt-dlp"
