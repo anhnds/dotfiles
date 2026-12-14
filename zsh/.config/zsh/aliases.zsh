@@ -2,7 +2,7 @@
 
 alias nodejs="node"
 [[ -z "$CLAUDECODE" ]] && alias ls='eza --icons=always'   # Claude Code dùng ls gốc (không icon)
-alias ll="eza -la --icons=always"
+[[ -z "$CLAUDECODE" ]] && alias ll='eza -la --icons=always'
 alias vi='nvim'
 alias sed=gsed
 alias tree='tree -L 5'
